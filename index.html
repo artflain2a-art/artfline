@@ -4,27 +4,230 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="mitgo-verification" content="e8467e39-50d8-4671-8dc5-fa24732c9f9b" />
-<title>ARTFLINE</title>
+<title>ARTFLINE — Каталог товарів</title>
 <style>
-body {
-background: #101114;
-color: white;
-font-family: Arial, sans-serif;
-text-align: center;
-padding: 40px 15px;
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#101114;
+color:white;
+font-family:Arial,sans-serif;
 }
-h1 {
-color: #ff8500;
-font-size: 42px;
-letter-spacing: 3px;
+header{
+background:#191b20;
+padding:20px;
+border-bottom:2px solid #ff8500;
+}
+.logo{
+color:#ff8500;
+font-size:32px;
+font-weight:bold;
+letter-spacing:3px;
+}
+.subtitle{
+color:#aaa;
+font-size:13px;
+margin-top:5px;
+}
+.search{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:1px solid #444;
+border-radius:10px;
+background:#292c32;
+color:white;
+font-size:16px;
+}
+main{
+max-width:1200px;
+margin:auto;
+padding:16px;
+}
+.banner{
+background:linear-gradient(120deg,#382000,#191b20);
+border:1px solid #ff8500;
+border-radius:15px;
+padding:30px 20px;
+margin-bottom:25px;
+}
+.banner h1{
+color:#ff8500;
+margin-top:0;
+}
+.categories{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:25px;
+}
+button{
+background:#292c32;
+color:white;
+border:1px solid #444;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+}
+button.active,button:hover{
+background:#ff8500;
+color:#111;
+}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:15px;
+}
+.card{
+background:#1c1e23;
+border:1px solid #333;
+border-radius:12px;
+padding:15px;
+}
+.icon{
+font-size:60px;
+text-align:center;
+padding:20px 0;
+}
+.card h3{
+font-size:17px;
+}
+.price{
+color:#ff8500;
+font-weight:bold;
+}
+.status{
+background:#292c32;
+color:#bbb;
+padding:10px;
+border-radius:6px;
+text-align:center;
+font-size:13px;
+}
+footer{
+text-align:center;
+padding:30px;
+color:#aaa;
+border-top:1px solid #333;
+margin-top:30px;
+font-size:13px;
 }
 </style>
 </head>
 <body>
-<h1>ARTFLINE</h1>
-<h2>Онлайн-вітрина товарів</h2>
-<p>Гаджети та технології</p>
-<p>Дім та сад</p>
-<p>Автотовари та запчастини</p>
+
+<header>
+<div class="logo">ARTFLINE</div>
+<div class="subtitle">Світ товарів в одному місці</div>
+<input class="search" id="search"
+placeholder="Знайти товар..."
+oninput="filterProducts()">
+</header>
+
+<main>
+
+<section class="banner">
+<h1>ARTFLINE MARKET</h1>
+<p>Знаходьте цікаві товари та пропозиції партнерських магазинів.</p>
+</section>
+
+<h2>Категорії</h2>
+
+<div class="categories">
+<button class="active" onclick="selectCategory('all',this)">Усі товари</button>
+<button onclick="selectCategory('tech',this)">📱 Електроніка</button>
+<button onclick="selectCategory('home',this)">🏠 Дім та сад</button>
+<button onclick="selectCategory('auto',this)">🚗 Автотовари</button>
+<button onclick="selectCategory('tools',this)">🛠 Інструменти</button>
+</div>
+
+<h2>Каталог товарів</h2>
+<p>Демонстраційний каталог. Наповнення готується.</p>
+
+<div class="products">
+
+<div class="card" data-category="tech">
+<div class="icon">📱</div>
+<h3>Смартфони</h3>
+<p class="price">Ціна уточнюється</p>
+<div class="status">Незабаром</div>
+</div>
+
+<div class="card" data-category="tech">
+<div class="icon">🎧</div>
+<h3>Бездротові навушники</h3>
+<p class="price">Ціна уточнюється</p>
+<div class="status">Незабаром</div>
+</div>
+
+<div class="card" data-category="home">
+<div class="icon">💡</div>
+<h3>Розумний будинок</h3>
+<p class="price">Ціна уточнюється</p>
+<div class="status">Незабаром</div>
+</div>
+
+<div class="card" data-category="auto">
+<div class="icon">🚗</div>
+<h3>Автозапчастини</h3>
+<p class="price">Ціна уточнюється</p>
+<div class="status">Незабаром</div>
+</div>
+
+<div class="card" data-category="auto">
+<div class="icon">📟</div>
+<h3>Автодіагностика OBD2</h3>
+<p class="price">Ціна уточнюється</p>
+<div class="status">Незабаром</div>
+</div>
+
+<div class="card" data-category="tools">
+<div class="icon">🛠</div>
+<h3>Електроінструменти</h3>
+<p class="price">Ціна уточнюється</p>
+<div class="status">Незабаром</div>
+</div>
+
+</div>
+<p id="empty" hidden>Нічого не знайдено.</p>
+
+</main>
+
+<footer>
+<p>ARTFLINE © 2026</p>
+<p>Онлайн-вітрина товарів</p>
+<p>Україна</p>
+</footer>
+
+<script>
+let category='all';
+
+function selectCategory(value,button){
+category=value;
+document.querySelectorAll('.categories button')
+.forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+filterProducts();
+}
+
+function filterProducts(){
+let query=document.getElementById('search')
+.value.toLowerCase().trim();
+let count=0;
+
+document.querySelectorAll('.card').forEach(card=>{
+let matchCategory=category==='all' ||
+card.dataset.category===category;
+let matchSearch=card.textContent
+.toLowerCase().includes(query);
+let visible=matchCategory && matchSearch;
+card.style.display=visible?'':'none';
+if(visible)count++;
+});
+
+document.getElementById('empty').hidden=count!==0;
+}
+</script>
+
 </body>
 </html>
